@@ -1,13 +1,7 @@
-# Módulo com tudo o que escreve menus no ecrã e lê dados do teclado.
-
-from texto import separar_palavras
-
-# Largura da "moldura" do ecrã, em caracteres.
 LARGURA = 50
 
 
 def desenhar_cabecalho(subtitulo=""):
-    """Desenha a moldura com o título do programa (e um subtítulo opcional)."""
     print()
     print("╔" + "═" * (LARGURA - 2) + "╗")
     print("║" + "GESTOR DE CONTEÚDOS TEXTUAIS".center(LARGURA - 2) + "║")
@@ -17,7 +11,6 @@ def desenhar_cabecalho(subtitulo=""):
 
 
 def mostrar_menu_inicial(numero_textos, numero_proibidas):
-    """Mostra o menu inicial."""
     desenhar_cabecalho()
     print(" 1) Listar textos")
     print(" 2) Pesquisar textos por palavra-chave")
@@ -31,7 +24,6 @@ def mostrar_menu_inicial(numero_textos, numero_proibidas):
 
 
 def mostrar_menu_processamento(texto):
-    """Mostra o menu de processamento do texto escolhido."""
     desenhar_cabecalho("Processamento de texto")
     print(" Texto:")
     print(" " + str(texto))
@@ -45,7 +37,6 @@ def mostrar_menu_processamento(texto):
 
 
 def ler_opcao(opcoes_validas):
-    """Pede uma opção até o utilizador escrever uma que seja válida."""
     while True:
         escolha = input("\nEscolha uma opção: ").strip()
         if escolha in opcoes_validas:
@@ -54,7 +45,6 @@ def ler_opcao(opcoes_validas):
 
 
 def ler_id():
-    """Pede o ID de um texto, repetindo enquanto não for um número."""
     while True:
         try:
             return int(input("\nIndique o ID do texto: "))
@@ -63,7 +53,6 @@ def ler_id():
 
 
 def ler_palavra(mensagem):
-    """Pede uma palavra (sem espaços) e devolve-a em minúsculas."""
     while True:
         palavra = input(mensagem).strip().lower()
         if palavra == "":
@@ -74,16 +63,5 @@ def ler_palavra(mensagem):
             return palavra
 
 
-def ler_palavra_proibida(mensagem):
-    """Pede uma palavra sem símbolos como o hífen, porque com eles nunca seria encontrada nos textos."""
-    while True:
-        palavra = ler_palavra(mensagem)
-        # Se separar_palavras a deixa inteira, é assim que ela vai aparecer nos textos
-        if separar_palavras(palavra) == [palavra]:
-            return palavra
-        print("  [!] Escreva a palavra só com letras, sem hífenes nem outros símbolos.")
-
-
 def esperar_enter():
-    """Pausa para o utilizador conseguir ler a mensagem."""
     input("\n(prima ENTER para continuar)")

@@ -1,11 +1,7 @@
-# Classe que gere o léxico de palavras proibidas.
-
-from ficheiros import ler_ficheiro, escrever_ficheiro
 from texto import separar_palavras
 
 
 class PalavrasProibidas:
-    """Guarda a lista de palavras proibidas e procura-as nos textos."""
 
     def __init__(self, caminho):
         self.__caminho = caminho
@@ -15,50 +11,40 @@ class PalavrasProibidas:
         return self.__palavras_proibidas
 
     def set_palavras_proibidas(self, palavras):
-        """Grava a lista nova no ficheiro e só depois a guarda em memória."""
-        # Se a escrita der erro (OSError), a linha de baixo não corre e a lista fica como estava
-        escrever_ficheiro(self.__caminho, "\n".join(palavras) + "\n")
         self.__palavras_proibidas = palavras
 
     def carregar(self):
-        """Lê o léxico do ficheiro: cada linha é uma palavra."""
-        self.__palavras_proibidas = []
-        for linha in ler_ficheiro(self.__caminho).split("\n"):
-            palavra = linha.strip().lower()
-            # Ignora linhas vazias e palavras repetidas
-            if palavra != "" and palavra not in self.__palavras_proibidas:
-                self.__palavras_proibidas.append(palavra)
+        with open(self.__caminho, "r", encoding="utf-8-sig") as ficheiro:
+            for linha in ficheiro:
+                palavra = linha.strip().lower()
+                if palavra != "" and palavra not in self.__palavras_proibidas:
+                    self.__palavras_proibidas.append(palavra)
+
+    def guardar(self):
+        with open(self.__caminho, "w", encoding="utf-8") as ficheiro:
+            for palavra in self.__palavras_proibidas:
+                ficheiro.write(palavra + "\n")
 
     def adicionar_palavra(self, palavra):
-        """Adiciona a palavra e atualiza o ficheiro. Devolve False se ela já existir."""
         if palavra in self.__palavras_proibidas:
             return False
-        self.set_palavras_proibidas(self.__palavras_proibidas + [palavra])
+        self.__palavras_proibidas.append(palavra)
+        self.guardar()
         return True
 
     def remover_palavra(self, palavra):
-        """Remove a palavra e atualiza o ficheiro. Devolve False se ela não existir."""
         if palavra not in self.__palavras_proibidas:
             return False
-        restantes = []
-        for proibida in self.__palavras_proibidas:
-            if proibida != palavra:
-                restantes.append(proibida)
-        self.set_palavras_proibidas(restantes)
+        self.__palavras_proibidas.remove(palavra)
+        self.guardar()
         return True
 
     def editar_palavra(self, antiga, nova):
-        """Troca a palavra antiga pela nova, na mesma posição, e atualiza o ficheiro."""
-        alteradas = []
-        for proibida in self.__palavras_proibidas:
-            if proibida == antiga:
-                alteradas.append(nova)
-            else:
-                alteradas.append(proibida)
-        self.set_palavras_proibidas(alteradas)
+        posicao = self.__palavras_proibidas.index(antiga)
+        self.__palavras_proibidas[posicao] = nova
+        self.guardar()
 
     def analisar_texto(self, texto):
-        """Devolve uma lista de [palavra proibida, nº de ocorrências] das que aparecem no título e no corpo."""
         palavras = separar_palavras(texto.get_titulo() + " " + texto.get_corpo())
         encontradas = []
         for proibida in self.__palavras_proibidas:
@@ -68,7 +54,6 @@ class PalavrasProibidas:
         return encontradas
 
     def listar_palavras_proibidas(self, texto):
-        """Mostra no ecrã as palavras proibidas que aparecem no texto."""
         encontradas = self.analisar_texto(texto)
         if len(encontradas) == 0:
             print("\n[✔] Nenhuma palavra proibida neste texto.")

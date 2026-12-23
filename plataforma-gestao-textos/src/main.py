@@ -1,17 +1,13 @@
-# Ficheiro principal: é este que se executa (python main.py).
-
 from gestor import Gestor
 from interface import mostrar_menu_inicial, ler_opcao, esperar_enter
 
 
 class Main:
-    """Controla o ciclo principal do programa."""
 
     def __init__(self):
         self.__gestor = Gestor()
 
     def executar(self):
-        """Ciclo principal: mostra o menu inicial até o utilizador escolher Sair."""
         self.__gestor.carregar_dados()
         if len(self.__gestor.get_lista_textos()) == 0:
             print("\n  [!] Não existem textos na pasta \"textos\". O programa vai fechar.")
@@ -45,9 +41,5 @@ class Main:
             esperar_enter()
 
 
-try:
-    programa = Main()
-    programa.executar()
-except (KeyboardInterrupt, EOFError):
-    # Ctrl+C ou fim do input: termina com uma mensagem em vez de mostrar um erro
-    print("\n\nPrograma interrompido. Até à próxima!")
+programa = Main()
+programa.executar()
