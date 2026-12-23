@@ -1,0 +1,11 @@
+==================================================
+                RELATÓRIO DO TEXTO                
+==================================================
+Nome do ficheiro: comentario_tiktok.txt
+ID: 2
+Título: Comentário a um TikTok
+Tamanho: 47 caracteres
+Palavras proibidas: nenhuma
+Sentimento do título: 0 (Neutro)
+Sentimento do corpo:  -2 (Negativo)
+==================================================

@@ -1,0 +1,11 @@
+==================================================
+                RELATÓRIO DO TEXTO                
+==================================================
+Nome do ficheiro: critica_filme.txt
+ID: 3
+Título: Crítica ao novo filme
+Tamanho: 93 caracteres
+Palavras proibidas: nenhuma
+Sentimento do título: 0 (Neutro)
+Sentimento do corpo:  4 (Muito positivo)
+==================================================

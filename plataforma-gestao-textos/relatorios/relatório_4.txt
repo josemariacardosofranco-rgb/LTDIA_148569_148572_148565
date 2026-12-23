@@ -1,0 +1,11 @@
+==================================================
+                RELATÓRIO DO TEXTO                
+==================================================
+Nome do ficheiro: noticia_cidade.txt
+ID: 4
+Título: Obras na cidade de Lisboa
+Tamanho: 91 caracteres
+Palavras proibidas: nenhuma
+Sentimento do título: 0 (Neutro)
+Sentimento do corpo:  -1 (Negativo)
+==================================================

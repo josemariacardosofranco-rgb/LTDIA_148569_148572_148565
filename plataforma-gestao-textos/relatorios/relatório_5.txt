@@ -1,0 +1,11 @@
+==================================================
+                RELATÓRIO DO TEXTO                
+==================================================
+Nome do ficheiro: poesia_camoes.txt
+ID: 5
+Título: Os Lusíadas
+Tamanho: 85 caracteres
+Palavras proibidas: nenhuma
+Sentimento do título: 0 (Neutro)
+Sentimento do corpo:  0 (Neutro)
+==================================================

@@ -1,0 +1,14 @@
+==================================================
+                RELATÓRIO DO TEXTO                
+==================================================
+Nome do ficheiro: comentario_polemico.txt
+ID: 1
+Título: Comentário numa rede social
+Tamanho: 125 caracteres
+Palavras proibidas:
+  - idiota (2x)
+  - lixo (1x)
+  - burro (1x)
+Sentimento do título: 0 (Neutro)
+Sentimento do corpo:  -8 (Muito negativo)
+==================================================
